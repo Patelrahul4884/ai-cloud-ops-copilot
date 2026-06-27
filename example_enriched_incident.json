@@ -1,0 +1,52 @@
+{
+  "incident": {
+    "incident_type": "cloudwatch_alarm",
+    "service": "AWS/EC2",
+    "alarm_name": "HighCPUAlarm",
+    "resource_id": "i-0987654321fedcba0",
+    "metric": "CPUUtilization",
+    "region": "us-east-1",
+    "current_state": "ALARM",
+    "reason": "Threshold Crossed: 1 datapoint [95.0 (27/06/26 08:20:00)] was greater than or equal to the threshold (80.0).",
+    "current_value": 95.0,
+    "threshold": 80.0
+  },
+  "infrastructure_context": {
+    "ec2_context": {
+      "instance_id": "i-0987654321fedcba0",
+      "instance_name": "prod-web-server",
+      "instance_type": "t3.medium",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.0.1.55",
+      "public_ip": "54.210.12.34",
+      "platform": "Linux/UNIX",
+      "current_state": "running",
+      "launch_time": "2026-06-20T10:00:00+00:00",
+      "vpc_id": "vpc-0abc123def4567890",
+      "subnet_id": "subnet-0fedcba9876543210",
+      "security_groups": [
+        {
+          "group_id": "sg-0123456789abcdef0",
+          "group_name": "web-sg"
+        }
+      ],
+      "iam_instance_profile": "arn:aws:iam::123456789012:instance-profile/EC2SSMProfile",
+      "tags": {
+        "Name": "prod-web-server",
+        "Environment": "prod"
+      }
+    },
+    "cloudwatch_context": {
+      "alarm_name": "HighCPUAlarm",
+      "metric_namespace": "AWS/EC2",
+      "metric_name": "CPUUtilization",
+      "threshold": 80.0,
+      "alarm_state": "ALARM",
+      "state_reason": "Threshold Crossed: 1 datapoint was greater than or equal to the threshold.",
+      "timestamp": "2026-06-27T08:22:22+00:00",
+      "alarm_description": "Alarm when CPU utilization exceeds 80%",
+      "evaluation_periods": 1,
+      "comparison_operator": "GreaterThanOrEqualToThreshold"
+    }
+  }
+}

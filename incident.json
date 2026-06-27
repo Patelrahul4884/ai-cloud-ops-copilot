@@ -1,0 +1,9 @@
+{
+  "alarm_name": "HighCPUAlarm",
+  "service": "EC2",
+  "resource_id": "i-123456789",
+  "metric": "CPUUtilization",
+  "current_value": 95,
+  "threshold": 80,
+  "region": "us-east-1"
+}

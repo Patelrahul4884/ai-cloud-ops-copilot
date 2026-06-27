@@ -1,0 +1,9 @@
+{
+    "incident_type": "cloudwatch_alarm",
+    "service": "EC2",
+    "alarm_name": "HighCPUAlarm",
+    "resource_id": "i-123456789",
+    "metric": "CPUUtilization",
+    "current_value": 95,
+    "threshold": 80
+}

@@ -1,0 +1,97 @@
+{
+  "incident_id": "18ac89ee-19f4-415a-a45d-738ffab31117",
+  "timestamp": "2026-06-27T09:38:00.179153+00:00",
+  "alarm_name": "HighCPUAlarm",
+  "incident_type": "cloudwatch_alarm",
+  "service": "AWS/EC2",
+  "resource_id": "i-0987654321fedcba0",
+  "region": "us-east-1",
+  "infrastructure_context": {
+    "ec2_context": {
+      "instance_id": "i-0987654321fedcba0",
+      "instance_name": "prod-web-server",
+      "instance_type": "t3.medium",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.0.1.55",
+      "public_ip": "54.210.12.34",
+      "platform": "Linux/UNIX",
+      "current_state": "running",
+      "launch_time": "2026-06-20T10:00:00+00:00",
+      "vpc_id": "vpc-0abc123def4567890",
+      "subnet_id": "subnet-0fedcba9876543210",
+      "security_groups": [
+        {
+          "group_id": "sg-0123456789abcdef0",
+          "group_name": "web-sg"
+        }
+      ],
+      "iam_instance_profile": "N/A",
+      "tags": {
+        "Name": "prod-web-server",
+        "Environment": "prod"
+      }
+    },
+    "cloudwatch_context": {
+      "alarm_name": "HighCPUAlarm",
+      "metric_namespace": "AWS/EC2",
+      "metric_name": "CPUUtilization",
+      "threshold": 80,
+      "alarm_state": "ALARM",
+      "state_reason": "Threshold Crossed: 1 datapoint was greater than or equal to the threshold.",
+      "timestamp": "2026-06-27T08:22:22+00:00",
+      "alarm_description": "Alarm when CPU utilization exceeds 80%",
+      "evaluation_periods": 1,
+      "comparison_operator": "GreaterThanOrEqualToThreshold"
+    }
+  },
+  "analysis_report": "1. Executive Summary: High CPU alarm triggered on prod-web-server.\n2. Root Cause Analysis: CPU utilization spiked to 95.0% crossing the 80.0% threshold.\n3. Infrastructure Context Summary: Instance type is t3.medium, private IP 10.0.1.55, running status.\n4. Business Impact: Response times may be degraded.\n5. Recommended GitOps Configuration Changes: Increase ASG min capacity in infrastructure settings or scale to t3.large.\n6. Validation Steps: Monitor CloudWatch logs and metrics.\n7. Confidence Score: 95",
+  "confidence_score": 95,
+  "runbook_used": "cloudwatch_alarm",
+  "model_name": "us.amazon.nova-lite-v1:0",
+  "execution_duration_ms": 1,
+  "alarm_state": "ALARM",
+  "raw_event": {
+    "version": "0",
+    "id": "sprint3-event-uuid-12345",
+    "detail-type": "CloudWatch Alarm State Change",
+    "source": "aws.alarms",
+    "account": "123456789012",
+    "time": "2026-06-27T08:22:22Z",
+    "region": "us-east-1",
+    "resources": [
+      "arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighCPUAlarm"
+    ],
+    "detail": {
+      "alarmName": "HighCPUAlarm",
+      "state": {
+        "value": "ALARM",
+        "reason": "Threshold Crossed: 1 datapoint [95.0] was greater than or equal to the threshold (80.0).",
+        "reasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-06-27T08:22:22.000+0000\",\"startDate\":\"2026-06-27T08:20:00.000+0000\",\"statistic\":\"Average\",\"period\":300,\"recentDatapoints\":[95.0],\"threshold\":80.0}"
+      },
+      "previousState": {
+        "value": "OK",
+        "reason": "Threshold Crossed: no datapoints were received for 1 period"
+      },
+      "configuration": {
+        "description": "Alarm when CPU utilization exceeds 80%",
+        "metrics": [
+          {
+            "id": "m1",
+            "metricStat": {
+              "metric": {
+                "namespace": "AWS/EC2",
+                "name": "CPUUtilization",
+                "dimensions": {
+                  "InstanceId": "i-0987654321fedcba0"
+                }
+              },
+              "period": 300,
+              "stat": "Average"
+            },
+            "returnData": true
+          }
+        ]
+      }
+    }
+  }
+}

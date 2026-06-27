@@ -1,0 +1,66 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  lint-and-test:
+    name: Lint, Test, and Package validation
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Checkout repository code
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 2. Set up Python runtime
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+
+    # 3. Install core dependencies, linter, and testing libraries
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install ruff pytest boto3 botocore
+
+    # 4. Run Ruff Linter
+    - name: Run Ruff Linter
+      run: ruff check .
+
+    # 5. Run Python Unit Tests
+      # Since we mock all AWS calls using unittest.mock, no active credentials are required.
+    - name: Run Pytest Unit Tests
+      run: pytest tests/
+
+    # 6. Set up HashiCorp Terraform CLI
+    - name: Set up Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: 1.7.0
+
+    # 7. Check Terraform code formatting compliance
+    - name: Terraform Format Check
+      run: terraform -chdir=infrastructure/terraform fmt -check
+
+    # 8. Initialize Terraform backend and provider dependencies
+    - name: Terraform Init
+      run: terraform -chdir=infrastructure/terraform init -backend=false
+
+    # 9. Validate Terraform syntax and package resources (runs archive_file)
+    - name: Terraform Validate
+      run: terraform -chdir=infrastructure/terraform validate
+
+    # 10. Archive and Upload Lambda ZIP artifact
+      # Since Terraform validate executes archive_file, lambda.zip will exist in the root folder.
+    - name: Upload Lambda Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: lambda-package
+        path: lambda.zip
+        retention-days: 7

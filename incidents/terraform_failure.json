@@ -1,0 +1,6 @@
+{
+  "incident_type": "terraform_failure",
+  "pipeline": "infra-deployment",
+  "error": "InvalidSubnetID.NotFound",
+  "environment": "prod"
+}

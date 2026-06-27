@@ -1,0 +1,6 @@
+{
+  "incident_type": "deployment_failure",
+  "application": "customer-api",
+  "environment": "prod",
+  "error": "Container health checks failed"
+}
