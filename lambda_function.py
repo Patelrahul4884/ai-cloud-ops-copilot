@@ -9,7 +9,8 @@ from enrichment import enrich_incident
 from history import query_similar_incidents, summarize_historical_incidents
 from analyzer import load_runbook, analyze_incident
 from storage import save_incident
-from planner import parse_remediation_plan, asdict
+from planner import parse_remediation_plan
+from dataclasses import asdict
 
 def extract_confidence_score(report_text: str) -> int:
     """
@@ -103,7 +104,7 @@ def lambda_handler(event, context):
     runbook_content = load_runbook(incident_type)
 
     # 6. Invoke Bedrock for operations analysis
-    model_name = "amazon.nova-2-lite-v1:0"
+    model_name = "us.amazon.nova-2-lite-v1:0"
     try:
         analysis_report = analyze_incident(
             incident=incident,

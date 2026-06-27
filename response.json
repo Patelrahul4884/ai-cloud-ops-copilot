@@ -1,0 +1,1 @@
+{"errorMessage": "Unable to import module 'lambda_function': cannot import name 'asdict' from 'planner' (/var/task/planner.py)", "errorType": "Runtime.ImportModuleError", "requestId": "", "stackTrace": []}

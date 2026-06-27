@@ -135,11 +135,11 @@ Here are the details for analysis:
 {runbook_content if runbook_content else "No runbook provided."}
 """
 
-    print(f"Invoking Bedrock model (amazon.nova-2-lite-v1:0) in {region_name}...")
+    print(f"Invoking Bedrock model (us.amazon.nova-2-lite-v1:0) in {region_name}...")
     
     try:
         response = client.converse(
-            modelId="amazon.nova-2-lite-v1:0",
+            modelId="us.amazon.nova-2-lite-v1:0",
             messages=[
                 {
                     "role": "user",
