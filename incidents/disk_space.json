@@ -1,0 +1,37 @@
+{
+  "version": "0",
+  "id": "event-uuid-disk-space",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.alarms",
+  "account": "123456789012",
+  "time": "2026-06-27T16:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:cloudwatch:us-east-1:123456789012:alarm:DiskSpaceAlarm"
+  ],
+  "detail": {
+    "alarmName": "DiskSpaceAlarm",
+    "state": {
+      "value": "ALARM",
+      "reason": "Threshold Crossed: 1 datapoint [12.5] was less than the threshold (15.0).",
+      "reasonData": "{\"recentDatapoints\":[12.5],\"threshold\":15.0}"
+    },
+    "configuration": {
+      "description": "Alarm when free disk space is low",
+      "metrics": [
+        {
+          "id": "m1",
+          "metricStat": {
+            "metric": {
+              "namespace": "AWS/EC2",
+              "name": "DiskSpaceUtilization",
+              "dimensions": {
+                "InstanceId": "i-0987654321fedcba0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

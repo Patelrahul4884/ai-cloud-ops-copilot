@@ -44,7 +44,7 @@ resource "aws_iam_role_policy" "lambda_ops_policy" {
           "bedrock:InvokeModel",
           "bedrock:Converse"
         ]
-        Resource = "arn:aws:bedrock:${var.region}::foundation-model/us.amazon.nova-lite-v1:0"
+        Resource = "arn:aws:bedrock:${var.region}::foundation-model/amazon.nova-2-lite-v1:0"
       },
       {
         Sid      = "DynamoDBAccess"

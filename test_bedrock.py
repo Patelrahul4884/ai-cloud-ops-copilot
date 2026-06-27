@@ -1,22 +1,26 @@
 import boto3
+import json
 
 client = boto3.client(
     "bedrock-runtime",
     region_name="us-east-1"
 )
 
-response = client.converse(
-    modelId="us.amazon.nova-lite-v1:0",
-    messages=[
+body = json.dumps({
+    "messages": [
         {
             "role": "user",
-            "content": [
-                {
-                    "text": "Say hello"
-                }
-            ]
+            "content": [{"text": "Say hello"}]
         }
     ]
-)
+})
 
-print(response)
+try:
+    response = client.invoke_model(
+        modelId="amazon.nova-2-lite-v1:0",
+        body=body
+    )
+    print("SUCCESS:")
+    print(response["body"].read().decode())
+except Exception as e:
+    print(f"FAILED: {e}")

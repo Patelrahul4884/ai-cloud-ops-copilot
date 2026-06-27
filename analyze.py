@@ -30,7 +30,7 @@ except json.JSONDecodeError:
     sys.exit(1)
 
 # Set up local run environment AWS profile
-profile = os.environ.get("AWS_PROFILE", "prod")
+profile = os.environ.get("AWS_PROFILE", "dev")
 
 # Initialize AWS Session, enrich incident and retrieve history
 infrastructure_context = {}
@@ -55,6 +55,7 @@ except Exception as e:
     print(f"Warning: Local incident enrichment/history skipped: {e}")
     # Fallback to default session
     try:
+        profile = None
         session = boto3.Session()
         infrastructure_context = enrich_incident(incident, session)
         past_incidents = query_similar_incidents(

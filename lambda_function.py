@@ -103,7 +103,7 @@ def lambda_handler(event, context):
     runbook_content = load_runbook(incident_type)
 
     # 6. Invoke Bedrock for operations analysis
-    model_name = "us.amazon.nova-lite-v1:0"
+    model_name = "amazon.nova-2-lite-v1:0"
     try:
         analysis_report = analyze_incident(
             incident=incident,
